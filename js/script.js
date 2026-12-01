@@ -1,0 +1,59 @@
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("calc-form");
+    const num1Input = document.getElementById("num1");
+    const num2Input = document.getElementById("num2");
+    const operatorSelect = document.getElementById("operator");
+    const resultEl = document.getElementById("calc-result");
+    const expressionEl = document.getElementById("calc-expression");
+    const clearBtn = document.getElementById("clear-btn");
+
+    if (!form) return;
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const num1 = num1Input.value.trim();
+        const num2 = num2Input.value.trim();
+        const operator = operatorSelect.value;
+
+        if (num1 === "" || num2 === "") {
+            showError("Enter both numbers");
+            return;
+        }
+
+        try {
+            const response = await fetch("php/calculator.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ num1, num2, operator })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                showError(data.error || "Calculation error");
+                return;
+            }
+
+            resultEl.classList.remove("error");
+            expressionEl.textContent = `${data.expression} =`;
+            resultEl.textContent = data.result;
+        } catch (err) {
+            showError("Server connection failed");
+        }
+    });
+
+    clearBtn.addEventListener("click", () => {
+        form.reset();
+        resultEl.classList.remove("error");
+        expressionEl.textContent = "Ready";
+        resultEl.textContent = "0";
+        num1Input.focus();
+    });
+
+    function showError(message) {
+        expressionEl.textContent = "Error";
+        resultEl.textContent = message;
+        resultEl.classList.add("error");
+    }
+});
