@@ -56,4 +56,59 @@ document.addEventListener("DOMContentLoaded", () => {
         resultEl.textContent = message;
         resultEl.classList.add("error");
     }
+
+
+    const nameForm = document.getElementById("name-form");
+    const nameInput = document.getElementById("user-name");
+    const nameStatusEl = document.getElementById("name-status");
+    const nameResultEl = document.getElementById("name-result");
+    const nameClearBtn = document.getElementById("name-clear-btn");
+
+    if (nameForm) {
+        nameForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const name = nameInput.value.trim();
+
+            if (name === "") {
+                nameStatusEl.textContent = "Error";
+                nameResultEl.textContent = "Please enter your name!";
+                nameResultEl.classList.add("error");
+                return;
+            }
+
+            try {
+                const response = await fetch("php/name.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    nameStatusEl.textContent = "Error";
+                    nameResultEl.textContent = data.error || "Invalid input";
+                    nameResultEl.classList.add("error");
+                    return;
+                }
+
+                nameResultEl.classList.remove("error");
+                nameStatusEl.textContent = "Success";
+                nameResultEl.textContent = data.message;
+            } catch (err) {
+                nameStatusEl.textContent = "Error";
+                nameResultEl.textContent = "Server connection failed";
+                nameResultEl.classList.add("error");
+            }
+        });
+
+        nameClearBtn.addEventListener("click", () => {
+            nameForm.reset();
+            nameResultEl.classList.remove("error");
+            nameStatusEl.textContent = "Ready";
+            nameResultEl.textContent = "Hello!";
+            nameInput.focus();
+        });
+    }
 });

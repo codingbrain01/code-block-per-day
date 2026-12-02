@@ -4,6 +4,7 @@ $pageDescription = "A daily coding challenge log for December 2026 featuring min
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,6 +20,7 @@ $pageDescription = "A daily coding challenge log for December 2026 featuring min
     <title><?= htmlspecialchars($pageTitle) ?></title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
     <header class="nav">
         <nav class="nav-inner">
@@ -50,7 +52,7 @@ $pageDescription = "A daily coding challenge log for December 2026 featuring min
 
                         <div class="calc-inputs">
                             <input type="number" step="any" id="num1" name="num1" placeholder="First number" required>
-                            
+
                             <select id="operator" name="operator" aria-label="Operator">
                                 <option value="add">+ (Add)</option>
                                 <option value="subtract">&minus; (Subtract)</option>
@@ -68,9 +70,36 @@ $pageDescription = "A daily coding challenge log for December 2026 featuring min
                     </form>
                 </div>
             </section>
+
+            <section class="day-card">
+                <div class="day-info">
+                    <span class="day-tag">Day 2 &bull; December 2, 2026</span>
+                    <h2>Name Greeter</h2>
+                    <p><strong>What this code does:</strong> Validates a submitted name via <code>php/name.php</code> and returns a personalized greeting.</p>
+                </div>
+
+                <div class="box">
+                    <form id="name-form" class="calculator" novalidate>
+                        <div class="calc-display">
+                            <span id="name-status" class="calc-expression">Ready</span>
+                            <div id="name-result" class="calc-result">Hello!</div>
+                        </div>
+
+                        <div class="calc-inputs">
+                            <input type="text" id="user-name" name="name" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="calc-actions">
+                            <button type="submit" class="btn-primary">Greet</button>
+                            <button type="button" id="name-clear-btn" class="btn-secondary">Clear</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
         </main>
     </div>
 
     <script src="js/script.js"></script>
 </body>
+
 </html>
