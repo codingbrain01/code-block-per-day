@@ -96,6 +96,32 @@ $pageDescription = "A daily coding challenge log for December 2026 featuring min
                     </form>
                 </div>
             </section>
+
+            <section class="day-card">
+                <div class="day-info">
+                    <span class="day-tag">Day 3 &bull; December 3, 2026</span>
+                    <h2>Domain Checker</h2>
+                    <p><strong>What this code does:</strong> Validates a domain format and checks DNS records via <code>php/domain.php</code>.</p>
+                </div>
+
+                <div class="box">
+                    <form id="domain-form" action="php/domain.php" method="POST" class="calculator" novalidate>
+                        <div class="calc-display">
+                            <span id="domain-status" class="calc-expression">Ready</span>
+                            <div id="domain-result" class="calc-result">example.com</div>
+                        </div>
+
+                        <div class="calc-inputs">
+                            <input type="text" id="domain-input" name="domain" placeholder="Enter domain (e.g. example.com)" required>
+                        </div>
+
+                        <div class="calc-actions">
+                            <button type="submit" class="btn-primary">Check</button>
+                            <button type="button" id="domain-clear-btn" class="btn-secondary">Clear</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
         </main>
     </div>
 

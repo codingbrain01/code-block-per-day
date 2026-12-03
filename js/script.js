@@ -111,4 +111,58 @@ document.addEventListener("DOMContentLoaded", () => {
             nameInput.focus();
         });
     }
+
+    const domainForm = document.getElementById("domain-form");
+const domainInput = document.getElementById("domain-input");
+const domainStatusEl = document.getElementById("domain-status");
+const domainResultEl = document.getElementById("domain-result");
+const domainClearBtn = document.getElementById("domain-clear-btn");
+
+if (domainForm) {
+    domainForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const domain = domainInput.value.trim();
+
+        if (domain === "") {
+            domainStatusEl.textContent = "Error";
+            domainResultEl.textContent = "Enter a domain";
+            domainResultEl.classList.add("error");
+            return;
+        }
+
+        try {
+            const response = await fetch("php/domain.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ domain })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                domainStatusEl.textContent = "Error";
+                domainResultEl.textContent = data.error || "Check failed";
+                domainResultEl.classList.add("error");
+                return;
+            }
+
+            domainResultEl.classList.remove("error");
+            domainStatusEl.textContent = data.statusText;
+            domainResultEl.textContent = data.message;
+        } catch (err) {
+            domainStatusEl.textContent = "Error";
+            domainResultEl.textContent = "Server connection failed";
+            domainResultEl.classList.add("error");
+        }
+    });
+
+    domainClearBtn.addEventListener("click", () => {
+        domainForm.reset();
+        domainResultEl.classList.remove("error");
+        domainStatusEl.textContent = "Ready";
+        domainResultEl.textContent = "example.com";
+        domainInput.focus();
+    });
+}
 });
